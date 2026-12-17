@@ -1,0 +1,870 @@
+<title>Harshal Shah</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --ink:#080B14;
+  --panel:#0E1322;
+  --panel-2:#121829;
+  --line:#1B2335;
+  --line-hot:#2A3650;
+  --text:#E8ECF4;
+  --dim:#8694AC;
+  --dimmer:#5B6A82;
+  --amber:#FFB020;
+  --amber-soft:rgba(255,176,32,.12);
+  --teal:#3DD6C0;
+  --red:#FF5A52;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --rail:92px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--ink);
+  color:var(--text);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* ---------- channel rail ---------- */
+
+.rail{
+  position:fixed;
+  left:0;top:0;bottom:0;
+  width:var(--rail);
+  border-right:1px solid var(--line);
+  background:linear-gradient(180deg,var(--panel) 0%,var(--ink) 100%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:22px 0;
+  gap:26px;
+  z-index:40;
+}
+
+.rail .mark{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.16em;
+  color:var(--amber);
+  font-weight:600;
+}
+
+.rail nav{
+  display:flex;
+  flex-direction:column;
+  gap:30px;
+  margin-top:8px;
+}
+
+.rail a{
+  writing-mode:vertical-rl;
+  text-orientation:mixed;
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--dimmer);
+  text-decoration:none;
+  padding:6px 3px;
+  border-left:2px solid transparent;
+  transition:color .18s,border-color .18s;
+}
+.rail a:hover,.rail a:focus-visible{color:var(--text);border-left-color:var(--amber)}
+.rail a:focus-visible{outline:1px solid var(--amber);outline-offset:3px}
+
+.rail .live{
+  margin-top:auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:7px;
+  font-family:var(--mono);
+  font-size:9px;
+  letter-spacing:.14em;
+  color:var(--dimmer);
+}
+.rail .pulse{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--teal);
+  box-shadow:0 0 0 0 rgba(61,214,192,.6);
+  animation:pulse 2.4s infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(61,214,192,.55)}
+  70%{box-shadow:0 0 0 9px rgba(61,214,192,0)}
+  100%{box-shadow:0 0 0 0 rgba(61,214,192,0)}
+}
+
+/* ---------- shell ---------- */
+
+.shell{margin-left:var(--rail)}
+
+section{
+  padding:84px 60px;
+  border-bottom:1px solid var(--line);
+  position:relative;
+}
+
+.eyebrow{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.26em;
+  text-transform:uppercase;
+  color:var(--amber);
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:26px;
+}
+.eyebrow::after{
+  content:"";
+  height:1px;
+  flex:1;
+  background:linear-gradient(90deg,var(--line-hot),transparent);
+}
+
+h2{
+  font-size:clamp(28px,3.4vw,42px);
+  font-weight:800;
+  letter-spacing:-.025em;
+  line-height:1.1;
+  text-wrap:balance;
+  margin-bottom:12px;
+}
+
+.lede{color:var(--dim);max-width:62ch;font-size:17px}
+
+/* ---------- hero ---------- */
+
+.hero{
+  min-height:92vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:60px;
+  position:relative;
+  overflow:hidden;
+}
+
+#scope{
+  position:absolute;
+  left:0;right:0;bottom:0;
+  width:100%;
+  height:38%;
+  opacity:.55;
+  pointer-events:none;
+  mask-image:linear-gradient(180deg,transparent,#000 42%,#000);
+}
+
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(var(--line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:68px 68px;
+  opacity:.4;
+  mask-image:radial-gradient(ellipse 80% 70% at 30% 45%,#000 10%,transparent 75%);
+  pointer-events:none;
+}
+
+.hero-inner{position:relative;z-index:2;max-width:1120px}
+
+.tagstrip{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  margin-bottom:34px;
+}
+.tagstrip span{
+  border:1px solid var(--line-hot);
+  padding:5px 12px;
+  color:var(--dim);
+  background:rgba(14,19,34,.75);
+}
+.tagstrip span.hot{
+  border-color:var(--amber);
+  color:var(--amber);
+  background:var(--amber-soft);
+}
+
+h1{
+  font-size:clamp(46px,8.2vw,112px);
+  line-height:.92;
+  font-weight:850;
+  letter-spacing:-.045em;
+  margin-bottom:28px;
+}
+h1 .b{display:block}
+h1 .b.two{color:var(--dim)}
+
+.hero p.sum{
+  max-width:60ch;
+  font-size:19px;
+  color:var(--dim);
+  margin-bottom:40px;
+}
+.hero p.sum b{color:var(--text);font-weight:600}
+
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  text-decoration:none;
+  padding:14px 26px;
+  border:1px solid var(--line-hot);
+  color:var(--text);
+  background:var(--panel);
+  transition:border-color .18s,color .18s,background .18s,transform .18s;
+}
+.btn:hover,.btn:focus-visible{border-color:var(--amber);color:var(--amber);transform:translateY(-2px)}
+.btn:focus-visible{outline:1px solid var(--amber);outline-offset:3px}
+.btn.solid{background:var(--amber);color:#1A1203;border-color:var(--amber);font-weight:700}
+.btn.solid:hover,.btn.solid:focus-visible{background:#FFC24D;color:#1A1203;border-color:#FFC24D}
+
+/* ---------- readout strip ---------- */
+
+.readout{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  border-top:1px solid var(--line);
+  border-left:1px solid var(--line);
+  margin-top:58px;
+  position:relative;z-index:2;
+}
+.readout div{
+  border-right:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  padding:20px 22px;
+  background:rgba(10,14,25,.92);
+  backdrop-filter:blur(3px);
+}
+.readout b{
+  display:block;
+  font-family:var(--mono);
+  font-size:30px;
+  font-weight:700;
+  color:var(--amber);
+  letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;
+}
+.readout span{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.17em;
+  text-transform:uppercase;
+  color:var(--dimmer);
+}
+
+/* ---------- projects ---------- */
+
+.cards{display:flex;flex-direction:column;gap:20px;margin-top:44px}
+
+.card{
+  border:1px solid var(--line);
+  background:var(--panel);
+  display:grid;
+  grid-template-columns:1fr 290px;
+  transition:border-color .2s,transform .2s;
+}
+.card:hover{border-color:var(--line-hot);transform:translateY(-2px)}
+
+.card .body{padding:30px 32px;border-right:1px solid var(--line)}
+
+.card .top{
+  display:flex;
+  align-items:baseline;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-bottom:6px;
+}
+.card h3{
+  font-size:26px;
+  font-weight:800;
+  letter-spacing:-.02em;
+}
+.chip{
+  font-family:var(--mono);
+  font-size:9.5px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  padding:3px 9px;
+  border:1px solid currentColor;
+  font-weight:600;
+}
+.chip.live{color:var(--teal)}
+.chip.ship{color:var(--amber)}
+.chip.lab{color:var(--dimmer)}
+
+.card .role{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--dimmer);
+  margin-bottom:16px;
+}
+
+.card ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.card li{
+  position:relative;
+  padding-left:19px;
+  color:var(--dim);
+  font-size:15px;
+  line-height:1.55;
+}
+.card li::before{
+  content:"";
+  position:absolute;
+  left:0;top:9px;
+  width:7px;height:1px;
+  background:var(--amber);
+}
+.card li b{color:var(--text);font-weight:600}
+.card li code{
+  font-family:var(--mono);
+  font-size:12.5px;
+  background:var(--panel-2);
+  border:1px solid var(--line);
+  padding:1px 6px;
+  color:var(--teal);
+}
+
+.card .meta{padding:30px 26px;display:flex;flex-direction:column;gap:22px;background:var(--panel-2)}
+
+.metric b{
+  display:block;
+  font-family:var(--mono);
+  font-size:25px;
+  font-weight:700;
+  color:var(--text);
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.02em;
+}
+.metric span{
+  font-family:var(--mono);
+  font-size:9.5px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--dimmer);
+}
+
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.stack i{
+  font-style:normal;
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.06em;
+  color:var(--dim);
+  border:1px solid var(--line);
+  padding:3px 8px;
+}
+
+/* ---------- timeline ---------- */
+
+.tl{margin-top:44px;display:flex;flex-direction:column}
+.row{
+  display:grid;
+  grid-template-columns:200px 1fr;
+  gap:36px;
+  padding:28px 0;
+  border-top:1px solid var(--line);
+}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row .when{
+  font-family:var(--mono);
+  font-size:11.5px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--amber);
+  padding-top:4px;
+}
+.row .where{color:var(--dimmer);font-size:12.5px;margin-top:5px;letter-spacing:.04em}
+.row h4{font-size:19px;font-weight:700;margin-bottom:4px}
+.row .org{color:var(--dim);font-size:14px;margin-bottom:12px}
+.row p{color:var(--dim);font-size:15px;max-width:68ch}
+
+/* ---------- skills ---------- */
+
+.skills{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(248px,1fr));
+  gap:1px;
+  background:var(--line);
+  border:1px solid var(--line);
+  margin-top:44px;
+}
+.skills > div{background:var(--panel);padding:26px 24px}
+.skills h5{
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--amber);
+  margin-bottom:16px;
+}
+.skills ul{list-style:none;display:flex;flex-wrap:wrap;gap:7px}
+.skills li{
+  font-family:var(--mono);
+  font-size:12.5px;
+  color:var(--dim);
+  border:1px solid var(--line-hot);
+  padding:4px 10px;
+}
+
+/* ---------- contact ---------- */
+
+.contact{border-bottom:none;padding-bottom:70px}
+.links{display:flex;flex-direction:column;border-top:1px solid var(--line);margin-top:40px}
+.links a{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:24px 4px;
+  border-bottom:1px solid var(--line);
+  text-decoration:none;
+  color:var(--text);
+  transition:padding-left .2s,color .2s;
+}
+.links a:hover,.links a:focus-visible{padding-left:18px;color:var(--amber)}
+.links a:focus-visible{outline:1px solid var(--amber);outline-offset:2px}
+.links .k{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--dimmer);
+  min-width:110px;
+}
+.links .v{font-family:var(--mono);font-size:16px;flex:1}
+.links .arrow{font-family:var(--mono);color:var(--dimmer);font-size:15px}
+
+footer{
+  margin-left:var(--rail);
+  padding:26px 60px;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--dimmer);
+}
+
+/* ---------- reveal ---------- */
+
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+
+@media (max-width:900px){
+  :root{--rail:0px}
+  .rail{
+    position:sticky;
+    flex-direction:row;
+    width:100%;
+    height:auto;
+    bottom:auto;
+    border-right:none;
+    border-bottom:1px solid var(--line);
+    padding:11px 16px;
+    gap:16px;
+    overflow-x:auto;
+    align-items:center;
+  }
+  .rail nav{flex-direction:row;gap:18px;margin-top:0}
+  .rail a{writing-mode:horizontal-tb;border-left:none;border-bottom:2px solid transparent;padding:3px 0}
+  .rail a:hover,.rail a:focus-visible{border-left-color:transparent;border-bottom-color:var(--amber)}
+  .rail .live{margin-top:0;flex-direction:row;margin-left:auto}
+  .shell,footer{margin-left:0}
+  section,.hero{padding:54px 22px}
+  footer{padding:22px}
+  .card{grid-template-columns:1fr}
+  .card .body{border-right:none;border-bottom:1px solid var(--line);padding:24px}
+  .card .meta{flex-direction:row;flex-wrap:wrap;gap:18px 30px;padding:22px 24px}
+  .row{grid-template-columns:1fr;gap:10px}
+  .links .k{min-width:0}
+  .links .v{font-size:14px;word-break:break-all}
+}
+</style>
+
+<aside class="rail">
+  <div class="mark">HS</div>
+  <nav>
+    <a href="#work">Work</a>
+    <a href="#trace">Trace</a>
+    <a href="#stack">Stack</a>
+    <a href="#signal">Contact</a>
+  </nav>
+  <div class="live"><span class="pulse"></span>OPEN</div>
+</aside>
+
+<main class="shell">
+
+  <section class="hero" id="top">
+    <div class="hero-grid"></div>
+    <canvas id="scope" aria-hidden="true"></canvas>
+    <div class="hero-inner">
+      <div class="tagstrip">
+        <span class="hot">Backend &amp; Distributed Systems</span>
+        <span>AI / LLM Integration</span>
+        <span>Ahmedabad, India</span>
+      </div>
+      <h1><span class="b">Harshal</span><span class="b two">Shah</span></h1>
+      <p class="sum">
+        I build the parts that have to not break — <b>payment flows that cannot double-charge</b>,
+        <b>booking systems that cannot double-book</b>, and <b>AI pipelines that fail loudly
+        instead of quietly</b>. Computer Science at BITS Pilani. Software engineering intern
+        at Qualcomm.
+      </p>
+      <div class="cta">
+        <a class="btn solid" href="#work">See the work</a>
+        <a class="btn" href="https://github.com/HarshalShah0508" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="mailto:harshal05shah@gmail.com">Email</a>
+      </div>
+    </div>
+    <div class="readout">
+      <div><b>1,000+</b><span>Engineers using my tooling</span></div>
+      <div><b>10,000+</b><span>Records in one pipeline</span></div>
+      <div><b>0</b><span>Double-bookings under load</span></div>
+      <div><b>9.23</b><span>CGPA / 10</span></div>
+    </div>
+  </section>
+
+  <section id="work" class="rv">
+    <div class="eyebrow">Selected systems</div>
+    <h2>Four things I built and what broke first</h2>
+    <p class="lede">
+      Each of these started working quickly and then taught me something expensive.
+      The interesting part is never the happy path.
+    </p>
+
+    <div class="cards">
+
+      <article class="card">
+        <div class="body">
+          <div class="top">
+            <h3>HotSeat</h3>
+            <span class="chip live">Live · Founder</span>
+          </div>
+          <div class="role">AI interview platform · FastAPI · React · PostgreSQL · Docker</div>
+          <ul>
+            <li>Role-specific question generation across <b>10 domains</b>, with JWT auth and secure REST APIs for resume upload, interview generation and history.</li>
+            <li>Hybrid resume-to-job-description matching: deterministic keyword and fuzzy matching, scoped LLM verification for quoted-evidence matches, and a separate ATS-compatibility score — <b>reproducible and auditable</b> rather than one opaque model judgment.</li>
+            <li>Closed a <b>prompt-injection vector</b> with visibility-aware PDF sanitization, after discovering a resume could carry instructions the model would follow.</li>
+            <li>Unified voice, typed, and a 6-language live code sandbox into one AI-scored submission validated against verified source evidence.</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <div class="metric"><b>70+</b><span>Pre-launch users</span></div>
+          <div class="metric"><b>10</b><span>Interview domains</span></div>
+          <div class="stack"><i>FastAPI</i><i>React</i><i>PostgreSQL</i><i>Docker</i><i>Render</i><i>Neon</i></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="body">
+          <div class="top">
+            <h3>IvRaws</h3>
+            <span class="chip ship">Shipped</span>
+          </div>
+          <div class="role">E-commerce backend · NestJS · Prisma · Redis/BullMQ · Stripe · Razorpay</div>
+          <ul>
+            <li><b>Dual payment gateways</b> behind one Strategy/Factory interface, with webhook signature verification and a dedicated idempotency model preventing duplicate order processing.</li>
+            <li>Race-condition-safe inventory reservation using atomic raw-SQL conditional updates, with a <b>BullMQ</b> job auto-releasing expired checkout holds.</li>
+            <li>Explicit order-lifecycle state machine, JWT access/refresh rotation with role-based guards, and global rate limiting.</li>
+            <li>Validated with <b>8 end-to-end suites</b> targeting checkout races and webhook idempotency specifically, run in CI against real Postgres and Redis containers on every push.</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <div class="metric"><b>2</b><span>Payment gateways</span></div>
+          <div class="metric"><b>8</b><span>E2E race suites</span></div>
+          <div class="stack"><i>NestJS</i><i>Prisma</i><i>PostgreSQL</i><i>Redis</i><i>BullMQ</i><i>GitHub Actions</i></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="body">
+          <div class="top">
+            <h3>CAT Prep Platform</h3>
+            <span class="chip ship">Shipped</span>
+          </div>
+          <div class="role">Adaptive mock-test &amp; interview simulator · FastAPI · React · Gemini API</div>
+          <ul>
+            <li>Adaptive engine blending a <b>60/40 real-PYQ to generated</b> question mix from 6 years of ingested past papers, with a per-student weak-concept ledger up-weighting weak topics up to <b>3×</b>.</li>
+            <li>LLM-scored interview simulator with depth-capped follow-ups and a concurrent <code>ThreadPoolExecutor</code> enrichment pipeline under a shared <b>12-second</b> per-answer timeout budget.</li>
+            <li>Multi-key Gemini load-balancer with round-robin routing and per-key cooldowns on 429/503 — written after a production generation job <b>hung for 7+ minutes with no error</b>.</li>
+            <li>Privacy-preserving on-device feedback via MediaPipe: no video frame or audio ever leaves the browser.</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <div class="metric"><b>6 yrs</b><span>Past papers ingested</span></div>
+          <div class="metric"><b>12s</b><span>Timeout budget</span></div>
+          <div class="stack"><i>FastAPI</i><i>React</i><i>Gemini API</i><i>MediaPipe</i><i>Web Audio</i></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="body">
+          <div class="top">
+            <h3>SeatLock</h3>
+            <span class="chip lab">Concurrency study</span>
+          </div>
+          <div class="role">Seat booking under contention · PostgreSQL · FastAPI · Docker</div>
+          <ul>
+            <li>Prevented double-booking with pessimistic row-level locking — <code>SELECT … FOR UPDATE</code> in PL/pgSQL, running lock-check-update as one transaction with locks ordered by <code>id</code> to avoid deadlocks.</li>
+            <li>Tuned partial indexes on hot queries, verified with <code>EXPLAIN ANALYZE</code> rather than assumption.</li>
+            <li>Stress-tested with <b>30 simultaneous hold requests on a single seat</b>: zero double-bookings.</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <div class="metric"><b>30</b><span>Concurrent requests</span></div>
+          <div class="metric"><b>0</b><span>Double-bookings</span></div>
+          <div class="stack"><i>PostgreSQL</i><i>PL/pgSQL</i><i>FastAPI</i><i>Docker</i></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="trace" class="rv">
+    <div class="eyebrow">Experience</div>
+    <h2>Where the work happened</h2>
+
+    <div class="tl">
+      <div class="row">
+        <div class="when">May – Jul 2026<div class="where">Qualcomm India</div></div>
+        <div>
+          <h4>Interim Engineering Intern</h4>
+          <div class="org">Modem engineering · Python, NumPy, SciPy, Plotly</div>
+          <p>
+            Built a cross-platform AI environment installer — disk-quota guarding, SSL fallback for
+            restricted corporate networks, profile-based plugin configuration — deployed org-wide to
+            1,000+ engineers. Built log-analysis tooling parsing binary modem logs into FFT and
+            Welch-method diagnostics, re-implementing firmware-level Goertzel tone detection to
+            produce 6 structured outputs per log file. Onboarded teams onto an internal AI coding
+            agent through persona configs, a 17-section skill extension and a 45-file memory bank
+            derived from a 15-module codebase.
+          </p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="when">Jan – May 2026<div class="where">BITS Pilani, Hyderabad</div></div>
+        <div>
+          <h4>Teaching Assistant</h4>
+          <div class="org">Microprocessors &amp; Interfacing (CS F241) · Computer Architecture (CS F342)</div>
+          <p>
+            Ran labs and doubt sessions for two core systems courses. The useful skill was diagnosing
+            where someone's understanding actually went wrong, rather than restating the correct answer.
+          </p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="when">May – Jul 2025<div class="where">MeMeraki</div></div>
+        <div>
+          <h4>Website Analytics Intern</h4>
+          <div class="org">Python, Playwright, BeautifulSoup, Pandas</div>
+          <p>
+            Built the reporting pipeline from scratch: parsed 10,000+ customer chat records, normalised
+            inconsistent fields, and generated JSON and Excel reports non-technical stakeholders could
+            use directly — cutting manual reporting effort by 80% and removing a recurring weekly task.
+          </p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="when">2023 – 2027<div class="where">BITS Pilani, Hyderabad</div></div>
+        <div>
+          <h4>B.E. Computer Science Engineering</h4>
+          <div class="org">CGPA 9.23 / 10 · Merit-cum-Need Scholarship, 2026</div>
+          <p>
+            Data Structures &amp; Algorithms, Operating Systems, DBMS, Computer Networks, Computer
+            Architecture. Finalist, ET AI Hackathon 2.0. 1200+ Codeforces rating.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack" class="rv">
+    <div class="eyebrow">Toolkit</div>
+    <h2>What I reach for</h2>
+    <p class="lede">Grouped by what I'd actually be trusted with on day one, not by what I've read about.</p>
+
+    <div class="skills">
+      <div>
+        <h5>Backend &amp; APIs</h5>
+        <ul><li>FastAPI</li><li>NestJS</li><li>Node.js</li><li>REST design</li><li>JWT auth</li><li>Google OAuth</li><li>Microservices</li></ul>
+      </div>
+      <div>
+        <h5>Data &amp; Concurrency</h5>
+        <ul><li>PostgreSQL</li><li>PL/pgSQL</li><li>Row-level locking</li><li>Partial indexes</li><li>Prisma</li><li>SQLAlchemy</li><li>Redis</li><li>BullMQ</li></ul>
+      </div>
+      <div>
+        <h5>Languages</h5>
+        <ul><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>SQL</li><li>C</li><li>C++</li><li>Java</li></ul>
+      </div>
+      <div>
+        <h5>AI &amp; LLM</h5>
+        <ul><li>Gemini API</li><li>Prompt orchestration</li><li>Agentic workflows</li><li>Prompt-injection defence</li><li>MediaPipe</li><li>scikit-learn</li></ul>
+      </div>
+      <div>
+        <h5>Scraping &amp; Pipelines</h5>
+        <ul><li>Playwright</li><li>BeautifulSoup</li><li>Pandas</li><li>NumPy</li><li>SciPy</li></ul>
+      </div>
+      <div>
+        <h5>DevOps</h5>
+        <ul><li>Docker</li><li>Docker Compose</li><li>GitHub Actions</li><li>Vercel</li><li>Render</li><li>Neon</li><li>Linux</li><li>Git</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="signal" class="contact rv">
+    <div class="eyebrow">Contact</div>
+    <h2>Open to internships, full-time roles and backend contract work</h2>
+    <p class="lede">
+      Best way to reach me is email. If you want to see code before talking, GitHub is the honest version.
+    </p>
+
+    <div class="links">
+      <a href="mailto:harshal05shah@gmail.com">
+        <span class="k">Email</span><span class="v">harshal05shah@gmail.com</span><span class="arrow">↗</span>
+      </a>
+      <a href="https://github.com/HarshalShah0508" target="_blank" rel="noopener">
+        <span class="k">GitHub</span><span class="v">github.com/HarshalShah0508</span><span class="arrow">↗</span>
+      </a>
+      <a href="https://www.linkedin.com/in/harshal-shah-0508" target="_blank" rel="noopener">
+        <span class="k">LinkedIn</span><span class="v">linkedin.com/in/harshal-shah-0508</span><span class="arrow">↗</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>Harshal Anand Shah · Ahmedabad, India</span>
+  <span>Built from scratch · No template</span>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- reveal on scroll ---- */
+  var targets = document.querySelectorAll(".rv");
+  if (reduce || !("IntersectionObserver" in window)) {
+    targets.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -8% 0px" });
+    targets.forEach(function(el){ io.observe(el); });
+  }
+
+  /* ---- hero spectrum: a drifting multi-tone signal, drawn as bars ----
+     Nods to the FFT / Goertzel tone-detection work, not decoration for
+     its own sake: each bar is one frequency bin of a summed sine signal. */
+
+  var canvas = document.getElementById("scope");
+  if (!canvas) return;
+  var ctx = canvas.getContext("2d");
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var w = 0, h = 0, bins = 0, raf = null;
+
+  var tones = [
+    { f: 0.11, a: 0.90, drift: 0.00021 },
+    { f: 0.27, a: 0.55, drift: 0.00013 },
+    { f: 0.44, a: 0.38, drift: 0.00029 },
+    { f: 0.68, a: 0.26, drift: 0.00017 }
+  ];
+
+  function resize(){
+    var r = canvas.getBoundingClientRect();
+    w = Math.max(r.width, 1);
+    h = Math.max(r.height, 1);
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    bins = Math.max(Math.floor(w / 13), 24);
+  }
+
+  function magnitude(x, t){
+    var m = 0, i, tone, d;
+    for (i = 0; i < tones.length; i++){
+      tone = tones[i];
+      d = x - (tone.f + Math.sin(t * tone.drift) * 0.05);
+      m += tone.a * Math.exp(-(d * d) / 0.0016);
+    }
+    /* noise floor, so the trace never reads as a flat synthetic curve */
+    m += 0.035 * (Math.sin(x * 61 + t * 0.0012) * 0.5 + 0.5);
+    return Math.min(m, 1);
+  }
+
+  function frame(t){
+    ctx.clearRect(0, 0, w, h);
+    var bw = w / bins;
+    var base = h * 0.99;
+    var i, x, mag, bh, y;
+
+    for (i = 0; i < bins; i++){
+      x = i / bins;
+      mag = magnitude(x, t);
+      bh = mag * h * 0.74;
+      y = base - bh;
+
+      var g = ctx.createLinearGradient(0, y, 0, base);
+      g.addColorStop(0, "rgba(255,176,32," + (0.26 + mag * 0.40).toFixed(3) + ")");
+      g.addColorStop(1, "rgba(255,176,32,0.02)");
+      ctx.fillStyle = g;
+      ctx.fillRect(i * bw, y, Math.max(bw - 3, 1), bh);
+
+      /* peak cap, the detail that makes it read as an instrument */
+      ctx.fillStyle = "rgba(61,214,192," + (0.22 + mag * 0.5).toFixed(3) + ")";
+      ctx.fillRect(i * bw, y, Math.max(bw - 3, 1), 1.5);
+    }
+
+    raf = window.requestAnimationFrame(frame);
+  }
+
+  resize();
+  window.addEventListener("resize", function(){
+    resize();
+    if (reduce) { frame(0); window.cancelAnimationFrame(raf); raf = null; }
+  });
+
+  if (reduce) {
+    frame(0);
+    if (raf) { window.cancelAnimationFrame(raf); raf = null; }
+  } else {
+    raf = window.requestAnimationFrame(frame);
+  }
+})();
+</script>
